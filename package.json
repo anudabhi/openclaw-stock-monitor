@@ -1,0 +1,42 @@
+{
+  "name": "openclaw-stock-monitor",
+  "version": "1.0.0",
+  "description": "Indian stock market monitor — NSE option chain, portfolio P&L, price alerts, Upstox broker integration, Telegram digests. Built with Node.js + Express + SQLite.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --env-file=.env --watch src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "migrate": "node --env-file=.env -e \"import('./src/db/client.js').then(m => { m.getDb(); console.log('Migrations complete.'); })\"",
+    "morning": "node --env-file=.env skills/stock-monitor/morning-digest.js",
+    "evening": "node --env-file=.env skills/stock-monitor/evening-digest.js",
+    "alerts": "node --env-file=.env skills/stock-monitor/price-alerts.js",
+    "portfolio": "node --env-file=.env skills/stock-monitor/portfolio.js",
+    "fno": "node --env-file=.env skills/stock-monitor/fno-expiry.js",
+    "test:quote": "node -e \"import('./skills/stock-monitor/stock-data.js').then(m => m.fetchQuote('RELIANCE.NS').then(console.log))\""
+  },
+  "keywords": [
+    "nse",
+    "bse",
+    "stocks",
+    "option-chain",
+    "portfolio-tracker",
+    "price-alerts",
+    "upstox",
+    "telegram-bot",
+    "india",
+    "nifty",
+    "stock-market",
+    "openclaw",
+    "express",
+    "sqlite"
+  ],
+  "author": "Aruna Dabhi",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.0",
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "express": "^5.2.1",
+    "stock-nse-india": "^1.3.0"
+  }
+}

@@ -1,0 +1,21 @@
+name: stock-monitor
+cron:
+  - name: morning-digest
+    schedule: "30 3 * * 1-5"
+    command: "node skills/stock-monitor/morning-digest.js"
+
+  - name: evening-digest
+    schedule: "30 10 * * 1-5"
+    command: "node skills/stock-monitor/evening-digest.js"
+
+  - name: price-alert-check
+    schedule: "*/15 * * * *"
+    command: "node skills/stock-monitor/price-alerts.js"
+
+  - name: fno-wednesday-warning
+    schedule: "30 9 * * 3"
+    command: "node skills/stock-monitor/fno-expiry.js"
+
+  - name: fno-thursday-morning
+    schedule: "30 3 * * 4"
+    command: "node skills/stock-monitor/fno-expiry.js"

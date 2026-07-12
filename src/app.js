@@ -6,6 +6,7 @@ import alertsRouter from './routes/alerts.js';
 import portfolioRouter from './routes/portfolio.js';
 import optionchainRouter from './routes/optionchain.js';
 import brokersRouter from './routes/brokers.js';
+import strategyRouter from './routes/strategy.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -18,6 +19,7 @@ app.use('/api/alerts', alertsRouter);
 app.use('/api/portfolio', portfolioRouter);
 app.use('/api/optionchain', optionchainRouter);
 app.use('/api/brokers', brokersRouter);
+app.use('/api/strategy', strategyRouter);
 
 // Upstox OAuth callback (must match redirect URI registered in Upstox developer portal)
 app.get('/auth/upstox/callback', (req, res, next) => {

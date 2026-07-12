@@ -3,6 +3,7 @@ import * as portfolio   from './pages/portfolio.js';
 import * as alerts      from './pages/alerts.js';
 import * as brokers     from './pages/brokers.js';
 import * as optionchain from './pages/optionchain.js';
+import * as strategy    from './pages/strategy.js';
 import { spin, setCountdown } from './utils.js';
 
 // ── Route map ─────────────────────────────────────────────────────────────
@@ -12,6 +13,7 @@ const ROUTES = {
   '/alerts':       alerts,
   '/brokers':      brokers,
   '/optionchain':  optionchain,
+  '/strategy':     strategy,
 };
 
 // ── State ─────────────────────────────────────────────────────────────────
